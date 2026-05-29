@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация успешна!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">🎉</div>
+        <h1>Вы успешно зарегистрировались!</h1>
+        <p>Добро пожаловать в наше сообщество!</p>
+        
+        <div class="user-info" id="userInfo">
+            <h3>Информация о регистрации:</h3>
+            <div class="user-info-item">
+                <strong>Имя:</strong> <span id="displayUsername"></span>
+            </div>
+            <div class="user-info-item">
+                <strong>Email:</strong> <span id="displayEmail"></span>
+            </div>
+            <div class="user-info-item">
+                <strong>Дата регистрации:</strong> <span id="displayDate"></span>
+            </div>
+        </div>
+        
+        <button class="back-button" onclick="goToMain()">На главную</button>
+    </div>
+
+    <script>
+        // Получаем данные пользователя из sessionStorage
+        const userData = sessionStorage.getItem('registeredUser');
+        
+        if (userData) {
+            const user = JSON.parse(userData);
+            document.getElementById('displayUsername').textContent = user.username;
+            document.getElementById('displayEmail').textContent = user.email;
+            const date = new Date(user.registeredAt);
+            document.getElementById('displayDate').textContent = date.toLocaleString('ru-RU');
+        }
+        
+        function goToMain() {
+            // Очищаем данные сессии
+            sessionStorage.removeItem('registeredUser');
+            // Возвращаемся на главную страницу
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
